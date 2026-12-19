@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Nothing may be loaded from or sent to another server (PWA standards ARCH-03, HTML-03). -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' data: blob:; style-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Tally</title>
+  <meta name="description" content="Count anything with one tap. Works offline; nothing leaves your device.">
+  <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1a1917" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="src/styles.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-install" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 20h7M12 7v6m-2.5-2.5L12 13l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-update" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1L4.5 15m0-3a7.5 7.5 0 0 1 13-5.1l2 2.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.5 4.5V9H15M4.5 19.5V15H9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand"><img src="icons/icon.svg" alt="" width="28" height="28"><span>Tally</span></div>
+    <button type="button" class="button ghost" id="install" data-state="plain" title="Install Tally; version">
+      <svg aria-hidden="true"><use href="#i-install"/></svg><span class="label">Install</span>
+    </button>
+  </header>
+
+  <main class="tally">
+    <output id="count" class="count" aria-live="polite">0</output>
+    <div class="controls">
+      <button type="button" class="button big" id="minus" aria-label="Subtract one">−</button>
+      <button type="button" class="button big primary" id="plus" aria-label="Add one">+</button>
+    </div>
+    <button type="button" class="button ghost small" id="reset">Reset</button>
+  </main>
+
+  <footer class="footer"><span id="version">Version</span></footer>
+
+  <dialog id="install-dialog" aria-labelledby="install-title">
+    <form method="dialog">
+      <header>
+        <h2 id="install-title">Tally</h2>
+        <button class="button ghost icon-only" value="close" title="Close"><svg aria-hidden="true"><use href="#i-close"/></svg><span class="label">Close</span></button>
+      </header>
+      <h3>Version</h3>
+      <p>This is version <b data-version-current></b>.</p>
+      <p class="status-line" data-version-status data-state="checking"><svg aria-hidden="true"><use href="#i-check"/></svg><span></span></p>
+      <div class="row">
+        <button type="button" class="button small primary" data-update-now hidden>Update now</button>
+        <button type="button" class="button small" data-check-again>Check again</button>
+      </div>
+      <div data-install-section>
+        <h3>Install</h3>
+        <p>Installed, Tally opens in its own window like any other app and works without an internet connection.</p>
+        <p><button type="button" class="button small primary" data-install-now hidden>Install now</button></p>
+        <p data-install-steps></p>
+      </div>
+      <p class="status-line" data-offline-status data-state="pending"><svg aria-hidden="true"><use href="#i-check"/></svg><span></span></p>
+      <div class="row end"><button class="button" value="close">Close</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
