@@ -1,6 +1,6 @@
 # PWA Standards
 
-Version 1.0.0
+Version 1.1.0
 
 These are the rules for small, offline-first progressive web apps: static files, no
 backend, no build step, installable, and updated reliably even behind a CDN. Every rule
@@ -48,7 +48,8 @@ checks the rules that a machine can check. It prints the rule ID for each failur
   asset-manifest.js        GENERATED: files to cache + build hash (committed)
   package.json             name (= cache prefix), version (= app version), dev scripts
   Makefile                 the command surface (CMD-01)
-  src/                     app code; src/version.js, src/update.js, src/install.js
+  src/                     app code; src/version.js, src/update.js, src/install.js,
+                           src/i18n.js (and src/pwa-messages.js for UX-06)
   icons/                   icon.svg, icon-maskable.svg and the rendered PNGs (ICON)
   vendor/                  copied third-party code, if any
   scripts/                 serve.js, build-manifest.js, icons.js, browser-test.js, check-pwa.mjs
@@ -145,7 +146,8 @@ checks the rules that a machine can check. It prints the rule ID for each failur
 
 ## UPD: Updates
 
-`template/src/update.js` is the implementation.
+`template/src/update.js` is the implementation. Its texts are `UPDATE_MESSAGES`; see UX-06 for
+other languages.
 
 - **UPD-01 (MUST)**: The page checks for a new version on start, when it becomes visible after
   ten minutes or more in the background, and once an hour. It fetches
@@ -168,7 +170,8 @@ checks the rules that a machine can check. It prints the rule ID for each failur
 
 ## INS: Install experience
 
-`template/src/install.js` is the implementation.
+`template/src/install.js` is the implementation. Its texts are `INSTALL_MESSAGES`; see UX-06 for
+other languages.
 
 - **INS-01 (MUST)**: There is a visible Install button. On Chromium it calls the deferred
   `beforeinstallprompt` (the event's default is prevented, so no mini-infobar). On iOS,
@@ -192,6 +195,15 @@ checks the rules that a machine can check. It prints the rule ID for each failur
 - **UX-04 (SHOULD)**: Respect `prefers-reduced-motion`.
 - **UX-05 (SHOULD)**: No hover-only functionality, and `-webkit-tap-highlight-color: transparent`
   with a visible `:active` state instead.
+- **UX-06 (SHOULD)**: An app in more than one language takes the first of the browser's preferred
+  languages (`navigator.languages`) that it has, and English otherwise (`detectLanguage()` in
+  `template/src/i18n.js`). It sets `<html lang>` to that language, and it shows everything in it:
+  its own texts, and the install dialog and update messages, by passing `PWA_MESSAGES[language]`
+  (`template/src/pwa-messages.js`) as `messages` to `startUpdates()` and `startInstallButton()`.
+  Static texts in `index.html` carry `data-i18n` keys and keep their English text.
+  *Why:* a page in one language with a dialog in another looks broken. `<html lang>` gives screen
+  readers the right voice, and browsers the right fonts and hyphenation. A language the generic
+  texts lack is added to `pwa-messages.js` in the standard, so every app gets it.
 
 ## DEV: Local development
 

@@ -37,7 +37,8 @@ version and dependencies), then add `.gitignore` entries. From now on, `make che
 This is the step that changes how users get updates. Do it in one commit.
 
 1. Copy `template/sw.js`, `template/scripts/build-manifest.js`, `template/scripts/serve.js`,
-   `template/src/update.js`, `template/src/install.js`, `template/src/toast.js` (or wire `toast`
+   `template/src/update.js`, `template/src/install.js`, `template/src/i18n.js`,
+   `template/src/pwa-messages.js`, `template/src/toast.js` (or wire `toast`
    to the app's own) and create `src/version.js` with `APP_NAME` and `VERSION`.
 2. Set `name` in `package.json` to the old cache prefix (without the trailing dash) if the app had one,
    so the new worker deletes the old caches on activation. Set `version` to the app's

@@ -15,6 +15,8 @@ Count with one tap, without an account, an ad or a network.
 - The count survives reloads, updates and going offline.
 - Works offline after the first visit; installable on phones and desktops.
 - The version and whether it is the latest are visible in the install dialog.
+- In the browser's language if that is English, German, French, Spanish, Indonesian or Chinese;
+  English otherwise.
 
 ## Non-goals
 

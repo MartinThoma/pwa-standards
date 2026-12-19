@@ -1,6 +1,6 @@
 {
   "name": "pwa-standards",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Standards, template and checker for offline-first progressive web apps: static files, no build step, installable, reliable updates behind CDNs.",
   "license": "MIT",
   "keywords": ["pwa", "service-worker", "offline", "web-app-manifest", "standards"]

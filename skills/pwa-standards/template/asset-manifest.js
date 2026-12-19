@@ -2,7 +2,7 @@
 self.ASSET_MANIFEST = {
   "name": "tally",
   "app": "0.1.0",
-  "version": "bb2598be9502",
+  "version": "2974ab457f3e",
   "urls": [
     "./",
     "./index.html",
@@ -12,9 +12,12 @@ self.ASSET_MANIFEST = {
     "./icons/icon-512.png",
     "./icons/icon-maskable-512.png",
     "./icons/icon.svg",
+    "./src/i18n.js",
     "./src/install.js",
     "./src/main.js",
+    "./src/messages.js",
     "./src/model.js",
+    "./src/pwa-messages.js",
     "./src/styles.css",
     "./src/toast.js",
     "./src/update.js",

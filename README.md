@@ -61,7 +61,7 @@ Every app made from the template has an `AGENTS.md` that names the standards ver
 its deviations, plus a `CLAUDE.md` containing `@AGENTS.md`. For an agent without the skill, add the link:
 
 ```markdown
-This app follows the PWA standards 1.0.0:
+This app follows the PWA standards 1.1.0:
 https://github.com/MartinThoma/pwa-standards/blob/main/skills/pwa-standards/STANDARDS.md
 Run `make check` (rule IDs of failures), `make test` and, for releases, `make test-browser`.
 ```
@@ -89,7 +89,7 @@ Node.js 22 or later is needed. Playwright and Google Chrome are needed only for
 | VER    | semver plus content-hash build, shown to the user                         |
 | UPD    | update checks that get past CDNs, no reload while work is open            |
 | INS    | install button and version dialog on every browser                        |
-| UX     | dark mode, safe areas, touch targets, reduced motion                      |
+| UX     | dark mode, safe areas, touch targets, reduced motion, languages           |
 | DEV    | LAN dev server with an allow-list                                         |
 | TEST   | `node --test` and a headless-Chrome test of offline use and updates       |
 | CMD    | the same `make` targets in every app, CI                                  |
@@ -101,8 +101,9 @@ Node.js 22 or later is needed. Playwright and Google Chrome are needed only for
 
 The standards are versioned (see [CHANGELOG.md](CHANGELOG.md)). To move an app to a new version,
 copy the generic files from the template again: `sw.js`, `src/update.js`, `src/install.js`,
-`src/toast.js`, `scripts/build-manifest.js`, `scripts/serve.js`, `scripts/icons.js`,
-`scripts/check-pwa.mjs` and `tests/pwa.test.js`, `tests/update.test.js` and `tests/install.test.js`.
+`src/i18n.js`, `src/pwa-messages.js`, `src/toast.js`, `scripts/build-manifest.js`, `scripts/serve.js`,
+`scripts/icons.js`, `scripts/check-pwa.mjs` and `tests/pwa.test.js`, `tests/update.test.js`,
+`tests/install.test.js` and `tests/i18n.test.js`.
 Then raise the version in the app's `AGENTS.md`, and run `make manifest check test test-browser`.
 
 ## Contributing

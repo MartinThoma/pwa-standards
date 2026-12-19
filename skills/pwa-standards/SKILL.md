@@ -10,7 +10,8 @@ Everything this skill needs is in this folder. Paths below are relative to it.
 - `STANDARDS.md`: the rules, each with an ID (`SW-02`), MUST/SHOULD and the reason. Read the
   sections that apply before changing PWA code, and name the rule IDs in commit messages and reviews.
 - `template/`: the reference app ("Tally", a counter). Its `sw.js`, `src/update.js`, `src/install.js`,
-  `scripts/*` and `tests/pwa.test.js` are generic: copy them unchanged.
+  `src/i18n.js`, `src/pwa-messages.js`, `scripts/*`, `tests/pwa.test.js` and `tests/i18n.test.js`
+  are generic: copy them unchanged.
 - `template/scripts/check-pwa.mjs`: the checker. `node <this folder>/template/scripts/check-pwa.mjs <app-dir>`
   prints the rule ID of every failed check (Node.js only, no install).
 - `scripts/create-pwa.mjs`: creates a new app from the template.
@@ -23,7 +24,8 @@ Everything this skill needs is in this folder. Paths below are relative to it.
 3. Write `PRODUCT.md` (requirements) with the user first, then `DESIGN.md`.
 4. Replace the example counter with the app: `src/model.js` (logic without DOM, unit tested),
    `src/main.js` (UI wiring; set `isBusy()` if the app has unsaved work), the `<main>` in
-   `index.html`, `src/styles.css`, `tests/model.test.js`, and the "feature" steps in
+   `index.html`, `src/messages.js` (the app's texts in each language; only `en` for an app in one
+   language, UX-06), `src/styles.css`, `tests/model.test.js`, and the "feature" steps in
    `scripts/browser-test.js`. Keep every PWA step of the browser test.
 5. Draw `icons/icon.svg` and `icons/icon-maskable.svg` (artwork inside the central 80 %), set the
    colours in `manifest.webmanifest` and the `theme-color` metas, then `make install && make icons`.
@@ -37,7 +39,8 @@ lists everything that is missing. Fix the failures in the order ADOPT.md gives, 
 ## Changing or reviewing an app that follows the standards
 
 - Run `make check` and `make test` before and after the change. Run `make test-browser` for anything
-  that touches `sw.js`, `src/update.js`, `src/install.js`, `index.html` or the manifest.
+  that touches `sw.js`, `src/update.js`, `src/install.js`, `src/i18n.js`, `src/pwa-messages.js`,
+  `index.html` or the manifest.
 - Never edit `asset-manifest.js`; run `make manifest`.
 - A change to the generic files belongs in this standard (template and STANDARDS.md), not in one app.
 - A rule the app breaks on purpose is listed in its `AGENTS.md` as `- Deviation <ID>: <reason>`.

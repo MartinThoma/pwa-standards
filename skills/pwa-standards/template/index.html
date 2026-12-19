@@ -34,10 +34,10 @@
   <main class="tally">
     <output id="count" class="count" aria-live="polite">0</output>
     <div class="controls">
-      <button type="button" class="button big" id="minus" aria-label="Subtract one">−</button>
-      <button type="button" class="button big primary" id="plus" aria-label="Add one">+</button>
+      <button type="button" class="button big" id="minus" aria-label="Subtract one" data-i18n-aria-label="subtractOne">−</button>
+      <button type="button" class="button big primary" id="plus" aria-label="Add one" data-i18n-aria-label="addOne">+</button>
     </div>
-    <button type="button" class="button ghost small" id="reset">Reset</button>
+    <button type="button" class="button ghost small" id="reset" data-i18n="reset">Reset</button>
   </main>
 
   <footer class="footer"><span id="version">Version</span></footer>
@@ -46,23 +46,23 @@
     <form method="dialog">
       <header>
         <h2 id="install-title">Tally</h2>
-        <button class="button ghost icon-only" value="close" title="Close"><svg aria-hidden="true"><use href="#i-close"/></svg><span class="label">Close</span></button>
+        <button class="button ghost icon-only" value="close" title="Close" data-i18n-title="dialogClose"><svg aria-hidden="true"><use href="#i-close"/></svg><span class="label" data-i18n="dialogClose">Close</span></button>
       </header>
-      <h3>Version</h3>
-      <p>This is version <b data-version-current></b>.</p>
+      <h3 data-i18n="dialogVersion">Version</h3>
+      <p><span data-i18n="dialogThisIsVersion">This is version</span> <b data-version-current></b></p>
       <p class="status-line" data-version-status data-state="checking"><svg aria-hidden="true"><use href="#i-check"/></svg><span></span></p>
       <div class="row">
         <button type="button" class="button small primary" data-update-now hidden>Update now</button>
-        <button type="button" class="button small" data-check-again>Check again</button>
+        <button type="button" class="button small" data-check-again data-i18n="dialogCheckAgain">Check again</button>
       </div>
       <div data-install-section>
-        <h3>Install</h3>
-        <p>Installed, Tally opens in its own window like any other app and works without an internet connection.</p>
-        <p><button type="button" class="button small primary" data-install-now hidden>Install now</button></p>
+        <h3 data-i18n="dialogInstall">Install</h3>
+        <p data-i18n="dialogInstallIntro">Installed, Tally opens in its own window like any other app and works without an internet connection.</p>
+        <p><button type="button" class="button small primary" data-install-now hidden data-i18n="dialogInstallNow">Install now</button></p>
         <p data-install-steps></p>
       </div>
       <p class="status-line" data-offline-status data-state="pending"><svg aria-hidden="true"><use href="#i-check"/></svg><span></span></p>
-      <div class="row end"><button class="button" value="close">Close</button></div>
+      <div class="row end"><button class="button" value="close" data-i18n="dialogClose">Close</button></div>
     </form>
   </dialog>
 </body>

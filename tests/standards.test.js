@@ -97,6 +97,26 @@ for (const [id, rule, path, from, to] of [
   });
 }
 
+// UX-06: an app in several languages shows the generic texts in that language and sets <html lang>.
+for (const [id, path, from, to] of [
+  ["translated-without-generic-texts", "src/main.js", "  messages: TEXTS,\n});\ninstall", "});\ninstall"],
+  ["translated-without-html-lang", "src/main.js", "applyLanguage(LANGUAGE, TEXTS, { app: APP_NAME });", ""],
+]) {
+  test(`the checker catches an app that is only partly translated: ${id}`, async () => {
+    const root = createBrokenCopy(id, (copy) => replaceInCopy(copy, path, from, to));
+    const results = await checkApp(root);
+    assert.ok(results.some((result) => result.id === "UX-06" && !result.ok), "UX-06 not reported");
+  });
+}
+
+// UX-06 is about apps in several languages only.
+test("the checker leaves an app in one language alone", async () => {
+  const root = createBrokenCopy("one-language", (copy) => {
+    writeFileSync(join(copy, "src", "main.js"), 'import { startUpdates } from "./update.js";\nstartUpdates({ isBusy: () => false });\n');
+  });
+  assert.ok(!(await checkApp(root)).some((result) => result.id === "UX-06"));
+});
+
 test("a deviation listed in AGENTS.md turns a failure into a skip", async () => {
   const root = createBrokenCopy("deviation", (copy) => {
     replaceInCopy(copy, "manifest.webmanifest", '"id": "./",', "");

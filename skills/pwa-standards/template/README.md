@@ -13,6 +13,8 @@ the first visit Tally works offline. It can be installed as an app on phones and
   explains the steps.
 - **Version and updates**: the same button shows which version runs and whether it is the latest.
   New versions are fetched on start, when the window comes back to the front, and hourly.
+- **In your language**: English, German, French, Spanish, Indonesian or Chinese, following the
+  browser's language settings; English for any other language.
 - Light and dark mode, phone to desktop.
 
 ## Development
